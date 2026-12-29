@@ -1,92 +1,86 @@
-# 🎓 e-Okul Boş Kontenjan Takip Uygulaması
+# e-Okul Boş Kontenjan Takip Uygulaması
 
-Lise nakil dönemlerinde her saat başı MEB e-Okul sayfasına girip tek tek **İl → İlçe → Okul** seçerek *"Acaba boş kontenjan açıldı mı?"* diye kontrol etme zahmetini ortadan kaldıran, **Windows 11 Fluent** tasarımlı modern masaüstü uygulaması.
+Lise nakil dönemlerinde MEB e-Okul sayfasındaki boş kontenjan bilgilerini belirli aralıklarla arka planda kontrol eden ve kontenjan açıldığında bildirim gönderen masaüstü uygulaması.
 
----
-
-## 💡 Ana Çalışma Mantığı: Siz Oyununuzu Oynarken O Nöbet Tutar!
-
-Nakil dönemlerinde popüler liselerde açılan **1 kişilik** boş kontenjan bile dakikalar içinde fark edilmezse kaçabiliyor. Bu programın temel amacı **sizin yerinize 7/24 arka planda nöbet tutmaktır:**
-
-1. **Bir Kere Ekleyin, Unutun:** İstediğiniz liseleri ve sadece ilgilendiğiniz sınıfları (`9, 10, 11 veya 12. Sınıf`) listeye ekleyin.
-2. **Gizli Simgelerde (System Tray) Sessizce Çalışsın:** Uygulamayı sağ üstteki `X` tuşundan kapattığınızda program kapanmaz; sağ alttaki **Gizli Simgeler (Sistem Tepsisi)** bölümüne küçülür.
-3. **Neredeyse Sıfır RAM ve CPU Tüketimi:** Özellikle varsayılan **Düz İstek (HTTP / cURL)** modunda arka planda hiçbir ağır tarayıcı çalıştırmaz. Siz tam ekran **oyununuzu oynarken, video izlerken veya gündelik işlerinizi yaparken** FPS düşüşü ya da RAM kullanımı yaratmadan belirlediğiniz sürede bir (örneğin her 30 veya 60 dakikada bir) saniyeler içinde e-Okul'u kontrol eder.
-4. **Boş Kontenjan Açıldığı Anda Sizi Uyandırır:** Takip ettiğiniz bir okulun seçili sınıfında boş kontenjan açıldığı anda (`0` → `1+`):
-   - Yeşil renkle kontenjanı vurgular,
-   - Windows bildirim çubuğundan uyarı gönderir,
-   - **Sesli ve Yanıp Sönen Acil Uyarı** özelliği açıksa siz kapatana kadar ekranınızda yanıp sönen bir alarm penceresi açar ve sesli uyarı verir. Böylece bilgisayar başında olmasanız bile kontenjanı kaçırmazsınız!
+Ana sürüm **C# (.NET 9 WPF)** ile geliştirilmiştir; repoda ek olarak **Python (PyQt6)** sürümü de yer alır.
 
 ---
 
-## ✨ Öne Çıkan Özellikler
+## Özellikler
 
-### ⚡ 1. Çift Sorgu Motoru (Düz HTTP & Chromium Tarayıcı)
-- **Düz İstek (HTTP / cURL) *(Önerilen)*:** Hiçbir ek kurulum veya tarayıcı gerektirmeden doğrudan MEB e-Okul form akışını (ViewState) taklit eder. Çok hızlıdır ve neredeyse hiç RAM harcamaz.
-- **Chromium Tarayıcı Modu:** İhtiyaç duyulduğunda **Ayarlar** sekmesinden tek tıkla seçilebilir. Bilgisayarınızda Chromium yoksa uygulama kendi içinden **canlı indirme çubuğuyla (`İndirilen MB / Toplam MB`)** `%LOCALAPPDATA%\E-Okul Checker\chromium` klasörüne otomatik indirip kurar.
-
-### 🎯 2. Sınıf Bazlı Akıllı Filtreleme
-- Bir okulu eklerken veya sonradan **Okullarım** sekmesindeyken `9. Sınıf`, `10. Sınıf`, `11. Sınıf` ve `12. Sınıf` kutularına tıklayarak sadece bildirim almak istediğiniz sınıfları seçebilirsiniz.
-- Örneğin sadece **10. Sınıf** seçiliyse, o okulun 9. sınıfında kontenjan açılsa bile sizi boşuna rahatsız etmez.
-
-### 🔔 3. Üç Farklı Bildirim Seçeneği
-- **Windows Bildirimleri:** Sağ alttan standart Windows sistem bildirimi çıkarır.
-- **Uygulama İçi Uyarı Penceresi:** Hangi okulda ve hangi sınıfta kaç kişilik yer açıldığını listeleyen özet pencere açar.
-- **Sesli ve Yanıp Sönen Acil Uyarı:** Kontenjan açıldığında siz **"Gördüm, Alarmı Kapat"** diyene kadar her 2.5 saniyede bir sesli uyarı çalar ve dikkat çekici şekilde yanıp söner.
-
-### 🛡️ 4. Kullanıcı Dostu İnce Detaylar
-- **Çift Açılma Koruması (Single-Instance):** Program arka planda veya gizli simgelerde açıkken `.exe` dosyasına tekrar tıklarsanız ikinci bir program açılmaz; gizli simgedeki mevcut pencere otomatik olarak ekranın önüne gelir.
-- **Bozulmayan "Bilgisayar Açıldığında Başlat" Sistemi:** Ayarlardan başlangıçta çalıştırmayı açtığınızda uygulama kendi kopyasını `%LOCALAPPDATA%\E-Okul Checker\bin` altına güvenceye alır. Masaüstündeki `.exe` dosyasının yerini değiştirseniz veya silseniz bile başlangıç kısayolu bozulmaz.
-- **Açık / Koyu Tema & Canlı İşlem Kayıtları:** Tek tıkla gece/gündüz teması geçişi ve alt barda açılıp kapanabilen detaylı işlem geçmişi (`Dosyaya Kaydet` destekli).
+- **Çift Sorgu Motoru:**
+  - **Düz İstek (HTTP / ViewState) (Varsayılan):** Tarayıcı başlatmadan doğrudan MEB e-Okul form akışını sorgular.
+  - **Chromium Tarayıcı Modu (İsteğe Bağlı):** Ayarlardan seçilebilir. Chromium ikilisi `%LOCALAPPDATA%\E-Okul Checker\chromium` klasörüne indirilebilir. Not: Bu mod arka planda Python ve `playwright` paketini çağırır.
+- **Sınıf Bazlı Filtreleme:** Her okul için ayrı ayrı `9`, `10`, `11` ve `12. Sınıf` seçimi yapılabilir; yalnızca seçili sınıflarda kontenjan açıldığında uyarı verilir.
+- **Bildirim Seçenekleri:** Windows sistem bildirimi, uygulama içi özet penceresi ve kapatılana kadar her 2,5 saniyede bir uyarı veren sesli/yanıp sönen alarm penceresi.
+- **Sistem Tepsisi ve Tek Örnek (Single-Instance):** Pencere kapatıldığında uygulama sistem tepsisinde çalışmaya devam eder; yeniden açıldığında mevcut pencere öne getirilir.
+- **Başlangıçta Çalıştırma (C#):** Etkinleştirildiğinde çalıştırılabilir dosyanın sabit bir kopyası `%LOCALAPPDATA%\E-Okul Checker\bin` altına alınır.
+- **Tema ve Kayıtlar:** Açık/koyu tema geçişi ve dosyaya aktarılabilen işlem geçmişi.
 
 ---
 
-## 🚀 Nasıl Kullanılır?
+## Kullanım
 
-1. Uygulamayı açın ve üst menüden **Okul Ekle** sekmesine geçin.
-2. **1. Lise Türünü Seçin** (Anadolu, Fen ve Sosyal Bilimler, Mesleki ve Teknik, İmam Hatip, Güzel Sanatlar ve Spor).
-3. **2. İl** ve **3. İlçe** kutularından seçim yapın *(kutular açıldığında klavyeyle doğrudan yazarak arayabilirsiniz)*.
-4. **4. Okul Seçimi** kutusundan istediğiniz liseyi seçin, bildirim almak istediğiniz sınıfları işaretleyip **"Takip Listesine Ekle ve Şimdi Sorgula"** butonuna basın.
-5. Artık pencereyi kapatıp gündelik işlerinize veya oyununuza dönebilirsiniz; program sağ alt tepsi simgesinde sizin için takibe devam edecektir!
+1. Uygulamayı açıp **Okul Ekle** sekmesine geçin.
+2. Lise türü, il, ilçe ve okul seçimini yapın.
+3. Takip etmek istediğiniz sınıfları işaretleyip okulu listeye ekleyin.
+4. Kontrol aralığını ve bildirim tercihlerini **Ayarlar** bölümünden düzenleyin.
 
 ---
 
-## 🛠️ Kurulum ve Derleme
+## Kurulum ve Derleme
 
-### C# (.NET 9 WPF) Sürümü *(Ana Sürüm)*
-Hiçbir ek `.dll` gerektirmeyen tek dosyalık (Self-Contained) `.exe` üretmek için:
+### C# (.NET 9 WPF) - Ana Sürüm
+Tek dosya (self-contained) Windows çalıştırılabilir dosyası üretmek için:
 
 ```powershell
 cd csharp_versiyonu
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-### Python Sürümü *(Alternatif)*
-```bash
+Chromium tarayıcı modunu kullanmak isterseniz sistemde Python ve `playwright` kurulu olmalıdır:
+
+```powershell
+pip install playwright
+```
+
+### Python (PyQt6) - Alternatif Sürüm
+
+```powershell
 cd python_versiyonu
-pip install playwright pystray pillow plyer
+pip install PyQt6 PyQt6-WebEngine
+# İsteğe bağlı (Chromium modu için):
+# pip install playwright
 python main.py
 ```
 
 ---
 
-## 📂 Proje Yapısı
+## Proje Yapısı
 
 ```text
 eokul-kontenjan-takip/
-├── csharp_versiyonu/          # .NET 9 WPF (Windows 11 Fluent UI) ana masaüstü uygulaması
-│   ├── Assets/                # Uygulama ve sistem tepsisi (tray) ikonları
-│   ├── Models/                # Okul, sınıf kontenjanı ve ayar veri modelleri
-│   ├── Services/              # HTTP/Playwright sorgu motoru, Chromium indirici, ses ve başlangıç servisleri
-│   ├── AlertWindows.cs        # Acil yanıp sönen alarm, EULA ve sıfırlama pencereleri
-│   ├── MainWindow.xaml        # Modern vektör ikonlu WPF arayüzü
-│   ├── MainWindow.xaml.cs     # Tepsi simgesi, zamanlayıcı ve kullanıcı etkileşim mantığı
-│   └── UiIcons.cs             # Tüm vektör (Path) ikon tanımları
-└── python_versiyonu/          # Python + Tkinter + Playwright alternatif sürüm
-    └── main.py
+├── csharp_versiyonu/          # .NET 9 WPF ana masaüstü uygulaması
+│   ├── Assets/                # Uygulama ve sistem tepsisi ikonları
+│   ├── Models/                # Okul, sınıf kontenjanı ve ayar modelleri
+│   ├── Services/              # HTTP/Chromium sorgu, indirme, depolama ve başlangıç servisleri
+│   ├── AlertWindows.cs        # Alarm, EULA ve sıfırlama pencereleri
+│   ├── MainWindow.xaml        # WPF arayüz tanımı
+│   ├── MainWindow.xaml.cs     # Sistem tepsisi, zamanlayıcı ve etkileşim mantığı
+│   └── UiIcons.cs             # Vektör ikon tanımları
+└── python_versiyonu/          # Python + PyQt6 + PyQt6-WebEngine alternatif sürüm
+    ├── assets/                # Uygulama ikonları
+    ├── core/                  # HTTP/Chromium istemci, depolama, ayar ve başlangıç modülleri
+    ├── ui/                    # PyQt6 ana pencere, diyaloglar ve tema dosyaları
+    └── main.py                # Giriş noktası
 ```
 
 ---
 
-## ⚠️ Yasal Uyarı
+## Yasal Uyarı
 
-Bu yazılım yalnızca öğrencilerin ve velilerin halka açık e-Okul kontenjan bilgilerini kişisel olarak daha kolay takip edebilmesi amacıyla geliştirilmiştir. Milli Eğitim Bakanlığı (MEB) veya e-Okul ile hiçbir resmi bağı yoktur.
+Bu yazılım yalnızca halka açık e-Okul kontenjan bilgilerinin kişisel takibini kolaylaştırmak için geliştirilmiştir. Milli Eğitim Bakanlığı (MEB) veya e-Okul ile resmi bir bağı yoktur.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
